@@ -1,0 +1,7 @@
+source_pre=v6.0.5 392a658f9c271be965271f45e7521a1b80ea4392
+source_post=v6.0.6 a79ff6bbce54d3e01186a918dc6374ed55317426
+cd098a8d9fe8daf8db970f3c408f95fc0ec8465c44319bb0f9f1e7ed52026a90  input/poc.gltf
+f274b5c907b2ad8e5cd94fd187c0c3f3306d52bb4104b14276bfcebf03a1b58f  input/control.gltf
+original_pre=asan_heap_buffer_overflow_read_4 original_post=zero_faces
+control_pre=two_faces control_post=two_faces
+assertion=passed

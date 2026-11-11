@@ -1,0 +1,4 @@
+[runner] source_commits=verified generator_match=passed
+imported: meshes=1 first_mesh_faces=2
+[runner] target_exit_status=0
+[runner] assertion=passed

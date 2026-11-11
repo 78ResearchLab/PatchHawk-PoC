@@ -1,0 +1,72 @@
+[runner] source_commits=verified generator_match=passed
+=================================================================
+==12==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000754 at pc 0x7ab9ffdd2f3a bp 0x7ffd5b996bb0 sp 0x7ffd5b996ba0
+READ of size 4 at 0x502000000754 thread T0
+    #0 0x7ab9ffdd2f39 in Assimp::glTF2Importer::ImportMeshes(glTF2::Asset&) /src/pre/code/AssetLib/glTF2/glTF2Importer.cpp:752
+    #1 0x7ab9ffdff7e7 in Assimp::glTF2Importer::InternReadFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, aiScene*, Assimp::IOSystem*) /src/pre/code/AssetLib/glTF2/glTF2Importer.cpp:1794
+    #2 0x7ab9ff7e8feb in Assimp::BaseImporter::ReadFile(Assimp::Importer*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, Assimp::IOSystem*) /src/pre/code/Common/BaseImporter.cpp:131
+    #3 0x7ab9ff863f80 in Assimp::Importer::ReadFile(char const*, unsigned int) /src/pre/code/Common/Importer.cpp:709
+    #4 0x7ab9ff75ea2f in aiImportFileExWithProperties /src/pre/code/Common/Assimp.cpp:204
+    #5 0x7ab9ff75e22d in aiImportFileEx /src/pre/code/Common/Assimp.cpp:175
+    #6 0x7ab9ff75e1fc in aiImportFile /src/pre/code/Common/Assimp.cpp:170
+    #7 0x6290aac5b40a in main /case/import.cpp:12
+    #8 0x7ab9fd57d1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #9 0x7ab9fd57d28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #10 0x6290aac5b244 in _start (/case/import-pre+0x2244) (BuildId: 92a4182f73096d8a1c1b40b25b17212232d15d11)
+
+0x502000000754 is located 0 bytes after 4-byte region [0x502000000750,0x502000000754)
+allocated by thread T0 here:
+    #0 0x7aba020a4548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7ab9ff8b90d4 in std::__new_allocator<unsigned int>::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151
+    #2 0x7ab9ff8b600b in std::allocator_traits<std::allocator<unsigned int> >::allocate(std::allocator<unsigned int>&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482
+    #3 0x7ab9ff8b600b in std::_Vector_base<unsigned int, std::allocator<unsigned int> >::_M_allocate(unsigned long) /usr/include/c++/13/bits/stl_vector.h:381
+    #4 0x7ab9ff8c9a96 in std::vector<unsigned int, std::allocator<unsigned int> >::_M_default_append(unsigned long) /usr/include/c++/13/bits/vector.tcc:663
+    #5 0x7ab9ff8c75c3 in std::vector<unsigned int, std::allocator<unsigned int> >::resize(unsigned long) /usr/include/c++/13/bits/stl_vector.h:1016
+    #6 0x7ab9ffdc97fb in Assimp::glTF2Importer::ImportMeshes(glTF2::Asset&) /src/pre/code/AssetLib/glTF2/glTF2Importer.cpp:516
+    #7 0x7ab9ffdff7e7 in Assimp::glTF2Importer::InternReadFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, aiScene*, Assimp::IOSystem*) /src/pre/code/AssetLib/glTF2/glTF2Importer.cpp:1794
+    #8 0x7ab9ff7e8feb in Assimp::BaseImporter::ReadFile(Assimp::Importer*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, Assimp::IOSystem*) /src/pre/code/Common/BaseImporter.cpp:131
+    #9 0x7ab9ff863f80 in Assimp::Importer::ReadFile(char const*, unsigned int) /src/pre/code/Common/Importer.cpp:709
+    #10 0x7ab9ff75ea2f in aiImportFileExWithProperties /src/pre/code/Common/Assimp.cpp:204
+    #11 0x7ab9ff75e22d in aiImportFileEx /src/pre/code/Common/Assimp.cpp:175
+    #12 0x7ab9ff75e1fc in aiImportFile /src/pre/code/Common/Assimp.cpp:170
+    #13 0x6290aac5b40a in main /case/import.cpp:12
+    #14 0x7ab9fd57d1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #15 0x7ab9fd57d28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #16 0x6290aac5b244 in _start (/case/import-pre+0x2244) (BuildId: 92a4182f73096d8a1c1b40b25b17212232d15d11)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /src/pre/code/AssetLib/glTF2/glTF2Importer.cpp:752 in Assimp::glTF2Importer::ImportMeshes(glTF2::Asset&)
+Shadow bytes around the buggy address:
+  0x502000000480: fa fa 00 fa fa fa 00 00 fa fa 00 fa fa fa 00 00
+  0x502000000500: fa fa 00 00 fa fa 00 fa fa fa 00 00 fa fa 00 fa
+  0x502000000580: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 04 fa
+  0x502000000600: fa fa 04 fa fa fa 04 fa fa fa 00 00 fa fa 01 fa
+  0x502000000680: fa fa 04 fa fa fa 00 03 fa fa 04 fa fa fa 04 fa
+=>0x502000000700: fa fa 00 fa fa fa 00 fa fa fa[04]fa fa fa 04 fa
+  0x502000000780: fa fa 04 fa fa fa 00 04 fa fa fa fa fa fa fa fa
+  0x502000000800: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000880: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000980: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==12==ABORTING
+timeout: the monitored command dumped core
+[runner] target_exit_status=134
+[runner] assertion=passed
