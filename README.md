@@ -28,3 +28,4 @@ Follow [PatchHawk on X](https://x.com/patchhawk_) for updates.
 | 7-Zip | 26.04 | [78RL-2026-0010](78RL-2026-0010/README.md) | A short NTFS `$VOLUME_INFORMATION` attribute is read past its buffer while listing; 26.05 restores the length check |
 | PDFio | 1.6.4 | [78RL-2026-0011](78RL-2026-0011/README.md) | Importing a 16-bit PNG with an alpha channel sizes every row short by the image width, so libpng writes attacker-chosen pixel bytes past the image buffer; 1.6.5 counts the alpha plane at the image bit depth |
 | Assimp | 6.0.5 | [78RL-2026-0012](78RL-2026-0012/README.md) | A one-index glTF2 line loop triggers a four-byte out-of-bounds read through `aiImportFile()`; 6.0.6 skips the primitive |
+| FreeRDP | 3.33.0 | [GHSA-76c4-7552-ffhv](GHSA-76c4-7552-ffhv/README.md) | WinPR linked-list enumerator reads a freed node after list mutation through the public API; 3.33.1 prevents the tested ASan faults |

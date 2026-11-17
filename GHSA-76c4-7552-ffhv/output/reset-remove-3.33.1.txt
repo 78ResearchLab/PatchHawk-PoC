@@ -1,0 +1,7 @@
+[runner] release=3.33.1 input=reset-remove
+[runner] target_exit_status=0
+[target stdout]
+1
+2
+[target stderr]
+[runner] assertion=passed

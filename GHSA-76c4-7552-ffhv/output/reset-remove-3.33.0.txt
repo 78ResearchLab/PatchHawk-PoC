@@ -1,0 +1,67 @@
+[runner] release=3.33.0 input=reset-remove
+[runner] target_exit_status=134
+[target stdout]
+[target stderr]
+=================================================================
+==7==ERROR: AddressSanitizer: heap-use-after-free on address 0x503000000040 at pc 0x75c18d5c427b bp 0x7ffeebc2e580 sp 0x7ffeebc2e578
+READ of size 8 at 0x503000000040 thread T0
+==7==WARNING: invalid path to external symbolizer!
+==7==WARNING: Failed to use and restart external symbolizer!
+    #0 0x75c18d5c427a  (/opt/3.33.0/build/winpr/libwinpr/libwinpr3.so.3+0x17627a) (BuildId: bb0aaafd3c1bd2ac35ee600c8c7ad2a1519b7e9b)
+    #1 0x5f502876b942  (/opt/3.33.0/linked_list+0x105942) (BuildId: eb1ea080e91004b15bb51b1badfa4ff14887971b)
+    #2 0x75c18d1391c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #3 0x75c18d13928a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x5f50286923e4  (/opt/3.33.0/linked_list+0x2c3e4) (BuildId: eb1ea080e91004b15bb51b1badfa4ff14887971b)
+
+0x503000000040 is located 0 bytes inside of 24-byte region [0x503000000040,0x503000000058)
+freed by thread T0 here:
+    #0 0x5f502872cf9a  (/opt/3.33.0/linked_list+0xc6f9a) (BuildId: eb1ea080e91004b15bb51b1badfa4ff14887971b)
+    #1 0x75c18d5c3e87  (/opt/3.33.0/build/winpr/libwinpr/libwinpr3.so.3+0x175e87) (BuildId: bb0aaafd3c1bd2ac35ee600c8c7ad2a1519b7e9b)
+    #2 0x5f502876b8b6  (/opt/3.33.0/linked_list+0x1058b6) (BuildId: eb1ea080e91004b15bb51b1badfa4ff14887971b)
+    #3 0x75c18d1391c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x75c18d13928a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #5 0x5f50286923e4  (/opt/3.33.0/linked_list+0x2c3e4) (BuildId: eb1ea080e91004b15bb51b1badfa4ff14887971b)
+
+previously allocated by thread T0 here:
+    #0 0x5f502872d41d  (/opt/3.33.0/linked_list+0xc741d) (BuildId: eb1ea080e91004b15bb51b1badfa4ff14887971b)
+    #1 0x75c18d5c38f8  (/opt/3.33.0/build/winpr/libwinpr/libwinpr3.so.3+0x1758f8) (BuildId: bb0aaafd3c1bd2ac35ee600c8c7ad2a1519b7e9b)
+    #2 0x5f502876b80c  (/opt/3.33.0/linked_list+0x10580c) (BuildId: eb1ea080e91004b15bb51b1badfa4ff14887971b)
+    #3 0x75c18d1391c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x75c18d13928a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #5 0x5f50286923e4  (/opt/3.33.0/linked_list+0x2c3e4) (BuildId: eb1ea080e91004b15bb51b1badfa4ff14887971b)
+
+SUMMARY: AddressSanitizer: heap-use-after-free (/opt/3.33.0/build/winpr/libwinpr/libwinpr3.so.3+0x17627a) (BuildId: bb0aaafd3c1bd2ac35ee600c8c7ad2a1519b7e9b) 
+Shadow bytes around the buggy address:
+  0x502ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x503000000000: fa fa 00 00 00 fa fa fa[fd]fd fd fa fa fa 00 00
+  0x503000000080: 00 fa fa fa 00 00 00 fa fa fa fa fa fa fa fa fa
+  0x503000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==7==ABORTING
+/usr/bin/timeout: the monitored command dumped core
+[runner] assertion=passed

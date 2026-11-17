@@ -1,0 +1,7 @@
+[runner] input=reset-remove offset=0x17627a
+LinkedList_Enumerator_Current
+/src/3.33.0/winpr/libwinpr/utils/collections/LinkedList.c:326
+[runner] input=remove-current offset=0x176398
+LinkedList_Enumerator_MoveNext
+/src/3.33.0/winpr/libwinpr/utils/collections/LinkedList.c:341
+[runner] assertion=passed
