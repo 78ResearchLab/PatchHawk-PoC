@@ -30,3 +30,4 @@ Follow [PatchHawk on X](https://x.com/patchhawk_) for updates.
 | Assimp | 6.0.5 | [78RL-2026-0012](78RL-2026-0012/README.md) | A one-index glTF2 line loop triggers a four-byte out-of-bounds read through `aiImportFile()`; 6.0.6 skips the primitive |
 | FreeRDP | 3.33.0 | [GHSA-76c4-7552-ffhv](GHSA-76c4-7552-ffhv/README.md) | WinPR linked-list enumerator reads a freed node after list mutation through the public API; 3.33.1 prevents the tested ASan faults |
 | PostgreSQL | 18.6 | [CVE-2026-116314](CVE-2026-116314/README.md) | A crafted `pg_restore` archive causes heap out-of-bounds reads and a client crash in parallel restore; a separate symlink reads outside the archive directory. 18.7 rejects both inputs |
+| Zstandard | 1.5.7 | [CVE-2026-124851](CVE-2026-124851/README.md) | Split-output decoding accepts an expired history offset before 1.6.0; the same malformed frame is still accepted with contiguous output in 1.6.0, without demonstrated secret disclosure |
